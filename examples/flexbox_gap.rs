@@ -79,7 +79,7 @@ impl App {
     fn draw(&mut self, frame: &mut Frame) -> io::Result<()> {
         let (root_area, child_rects) = self
             .compute_layout(frame.area())
-            .map_err(|err| io::Error::other(err))?;
+            .map_err(io::Error::other)?;
 
         let root_block = Block::bordered().title("Root").on_red();
         frame.render_widget(root_block, root_area);
@@ -99,8 +99,7 @@ impl App {
         let child_rects = self
             .children
             .iter()
-            .map(|child| self.taffy.layout(*child).map(ToRect::to_rect))
-            .flatten()
+            .flat_map(|child| self.taffy.layout(*child).map(ToRect::to_rect))
             .collect();
         Ok((root_area, child_rects))
     }
