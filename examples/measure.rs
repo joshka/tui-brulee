@@ -82,8 +82,15 @@ impl App {
             .compute_layout_with_measure(
                 self.root,
                 frame.area().to_available_space(),
-                |known_dimensions, available_space, _node_id, node_context, _style| {
-                    measure_function(known_dimensions, available_space, node_context)
+                |inputs, _node_id, node_context, style| {
+                    taffy::compute_leaf_layout(
+                        inputs,
+                        style,
+                        |_, _| 0.0,
+                        |known_dimensions, available_space| {
+                            measure_function(known_dimensions, available_space, node_context)
+                        },
+                    )
                 },
             )
             .map_err(common::to_io_error)?;
