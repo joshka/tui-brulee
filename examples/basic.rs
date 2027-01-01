@@ -46,8 +46,8 @@ impl App {
         let root = taffy.new_leaf(taffy::Style {
             size: percent(1.0),
             border: length(1.0),
-            justify_content: Some(JustifyContent::Center),
-            align_items: Some(AlignItems::Center),
+            justify_content: JustifyContent::CENTER,
+            align_items: AlignItems::CENTER,
             ..Default::default()
         })?;
 
